@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  evolution:
+    image: evoapicloud/evolution-api:v2.3.7
+    container_name: evolution-api
+    restart: always
+    ports:
+      - "8080:8080"   # Porta da API
+    environment:
+      - AUTHENTICATION_API_KEY=seu_token_secreto_muito_forte_aqui_123456  # Mude isso!
+      - AUTHENTICATION_EXPIRES_IN=0
+      - SERVER_PORT=8080
+      - DATABASE_ENABLED=false   # Não vamos usar banco interno
+      - LOG_LEVEL=info
+      - QRCODE_LIMIT=30
+      - WEBHOOK_GLOBAL_URL=https://seu-crm-vercel.app/api/webhook-evolution   # ← Vamos criar depois
+      - WEBHOOK_GLOBAL_ENABLED=true
+    volumes:
+      - evolution_instances:/evolution/instances
+
+volumes:
+  evolution_instances:
